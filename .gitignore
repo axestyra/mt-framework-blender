@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Blender
+*.blend1
+*.blend2
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Bundled upstream MaxScript (do not redistribute; see README credits)
+reference_maxscript/
+
+# Game assets / extracted samples (do not commit copyrighted assets)
+*.mod
+*.mrl
+*.lmt
+*.tex
+*.png
+*.zip
