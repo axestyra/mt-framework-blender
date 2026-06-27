@@ -2,6 +2,12 @@
 
 This project uses a simple `major.minor.patch` version in `bl_info`.
 
+## 0.16.0
+
+- Animation Action names now zero-pad the animation index (e.g. `anim_004`,
+  `anim_012`, `anim_100`) so Blender's alphabetical Action list sorts in numeric
+  order. Consecutive emote animations (such as pre / idle / post) stay grouped.
+
 ## 0.15.0
 
 - LMT import now sets the scene timeline (and each Action's own frame range) to

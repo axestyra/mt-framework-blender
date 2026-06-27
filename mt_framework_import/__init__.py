@@ -35,7 +35,7 @@ against real game files.
 bl_info = {
     "name": "MT Framework (MOD/LMT) Importer",
     "author": "axestyra",
-    "version": (0, 15, 0),
+    "version": (0, 16, 0),
     "blender": (3, 0, 0),
     "location": "File > Import > MT Framework Model / Animation",
     "description": "Import Capcom MT Framework MOD models and LMT animations.",

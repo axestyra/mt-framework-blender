@@ -165,6 +165,10 @@ def import_lmt(filepath, arm_obj, context, x64=False,
                else range(len(header.Offsettable)))
     count = 0
     active_end = None  # last frame of the most recently applied (active) action
+    # Zero-pad the animation index in the Action name so Blender's alphabetical
+    # Action list sorts in numeric order (anim_002 before anim_010 before
+    # anim_100), keeping consecutive emote anims (pre/idle/post) grouped.
+    pad = max(len(str(max(len(header.Offsettable) - 1, 0))), 1)
     for i in indices:
         if i < 0 or i >= len(header.Offsettable):
             continue
@@ -173,7 +177,7 @@ def import_lmt(filepath, arm_obj, context, x64=False,
         except Exception as exc:  # noqa: BLE001
             print("LMT block %d failed: %s" % (i, exc))
             continue
-        action = bpy.data.actions.new("%s_%d" % (name_prefix, i))
+        action = bpy.data.actions.new("%s_%0*d" % (name_prefix, pad, i))
         action.use_fake_user = True
         try:
             apply_animation(arm_obj, ablock, action, start_frame=start_frame,
